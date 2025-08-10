@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebAR Icosahedron</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/webxr/ARButton.js"></script>
+</head>
+<body style="margin: 0; overflow: hidden;">
+  <script>
+    // シーン、カメラ、レンダラーの設定
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.xr.enabled = true;
+    document.body.appendChild(renderer.domElement);
+
+    // ARボタンの追加
+    document.body.appendChild(ARButton.createButton(renderer, { requiredFeatures: ['hit-test'] }));
+
+    // 正20面体の作成
+    const geometry = new THREE.IcosahedronGeometry(0.1); // 半径0.1メートル
+    const material = new THREE.MeshNormalMaterial({ flatShading: true });
+    const icosahedron = new THREE.Mesh(geometry, material);
+    icosahedron.position.set(0, 0, -0.5); // カメラの前に配置
+
+    scene.add(icosahedron);
+
+    // アニメーションループ
+    renderer.setAnimationLoop(() => {
+      icosahedron.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>
